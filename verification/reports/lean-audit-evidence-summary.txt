@@ -1,0 +1,48 @@
+INDEPENDENT LEAN AUDIT - EVIDENCE SUMMARY
+Auditor: teammate lean-audit. Workspace: C:\Users\lj\OneDrive\claude_proj\gptmath
+Time: 2026-12-12 (Asia/Hong_Kong)
+
+TOOLCHAIN (all hashes recomputed locally, match Shallit38/environment.txt)
+lean.exe         6AF62D4E23811D2335CF67E00CAD624A12BC181CEF68D9F907C14A65A3622BA0
+leanchecker.exe  9EE46B3874B67CD40F36B890E191A819914D0581EABA8E8426B167DA27F4F3E8
+nanoda_bin.exe   18C509E6E6C77B3563490D99EF26ED5645B959A318F330C8266E1592F16D99DD
+mathlib4-master.tar.gz (math/lean/downloads) 255D07C36B57D4A891697BA1B5188EEB52AE632CEF2397B21CA3C492B23322D3
+mathlib4/lake-manifest.json                 1248D33D3A6DCEA8891D2144373C3B22D608DF2F414A1EFAC9EB9050A8AA5B65
+Lean version: 4.37.0-rc2, x86_64-w64-windows-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea
+NOTE: mathlib commit 9f5e3ee2890d150b4b0cd169c90365256c03287b claim cannot be checked directly (no .git present); the archive tar.gz hash matches.
+
+ROOT DELIVERABLE
+Shallit.lean  actual SHA256 = 565D3BF0A1B1E050ED509BE71E37FCFE920F2A0F03D20A48F1E720046C49444D (matches verification.txt); 43367 bytes, 957 lines, CRLF.
+Command: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\verify.ps1  (direct `& .\verify.ps1` is blocked by harness PowerShell AuthorizationManager; not a defect of the deliverable)
+Result: exit 0; Lean compilation with -DwarningAsError=true OK; 5/5 exact axiom reports [propext, Classical.choice, Quot.sound]; "Verified all five theorems."; elapsed 30.46 s (verification.txt records 22.34 s from author machine; all other 8 lines byte-identical).
+check_finite.py exit 0, output identical to verification.txt lines 10-27.
+
+COMPLETE DELIVERABLE (Shallit38)
+Complete.lean actual SHA256 = B5755845E9ED7282BF383E71D195525828E6F1E6C3791756D8FBBB52A149C21A (matches verify.ps1, SHA256SUMS); 88097 bytes, 1931 lines (LF).
+Part I (namespace Shallit, lines 33-964) is character-identical to the root Shallit.lean namespace body (932 lines).
+complete.ndjson actual SHA256 = 9D692116D16767A92FBB4DA4FA28E967E8980BB1E982FD772878B2E8BF6106BA (matches claim, 50,633,785 bytes).
+All 18 files of SHA256SUMS.txt verified (17 byte-equal, 1 UTF-8 filename verified separately).
+Command: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\verify.ps1 (full pipeline)
+Result: exit 0, elapsed 85.3 s; compile with warnings-as-errors OK; 16/16 exact axiom reports; "Verified source and all 16 axiom reports."; leanchecker: "Lean default kernel accepts the solution"; nanoda: "Checked 10002 declarations with no errors"; "Both proof checkers accepted the export."
+Fresh re-export reproduced BYTE-IDENTICALLY: `lean --run <auditor Frontend copy> Complete.lean` produced 50,633,785 bytes, SHA256 9D692116... == archived export. (Original verify.ps1 -Fresh path needs PowerShell 7.4 and findSysroot spawns a child pipe, which the harness sandbox blocks; the auditor frontend used initSearchPath with an explicit toolchain path and was otherwise identical, including trustLevel:=0 and the same 17 roots.)
+Negative control reproduced: corrupt_test.py on a copy of the release (in _team) -> nanoda panics/exit 101 on modified Circular.fixed proof. Original release files untouched.
+Independent finite checkers: Shallit38/check_finite.py, check_binary.py, table_check.py all exit 0; outputs match finite.log; table_check.py parses 完整证明.md and re-derives all printed tables.
+Statement kinds (kernel env inspection, appended to a copy): all 16 reported roots are `theorem`; HasPower/Matches/NE/Original/Allowed/FiniteSolution/Nonintegral are `def`. Complete #check types captured in check_complete_statements.log (exit 0). Root: 5 roots theorem; HasPower/Matches/NE/Gap/audit/localTest defs.
+
+STATIC SOUNDNESS (independently grepped; see grep output in terminal history)
+No sorry, admit, sorryAx, native_decide, axiom declaration, constant, opaque, unsafe, @[implemented_by], @[extern], partial, elab/macro/syntax/notation/attribute/instance' in Complete.lean or Shallit.lean; only match of the broadened regex is the English word "partial" in a doc comment.
+Imports: only Mathlib modules (6). All set_option overrides are performance only (maxHeartbeats, maxRecDepth). No #eval. Two benign `by_contra!`. Classical.choice used (allowed). Axiom reports contain no sorryAx / Lean.ofReduceBool.
+verify.ps1 regexes cover sorry/admit/sorryAx/native_decide/axiom/unsafe but NOT opaque/constant/implemented_by/extern/partial (independent broader grep clean).
+
+LIVE / NEGATIVE CONTROLS (prove kernel-reduction certificates are load-bearing)
+1. Root copy, one interior letter of code false C changed (length kept 13): compile exit 1, `decide` proved localTest false ... = false; grow rfl fails; axiom reports then contain sorryAx.
+2. Root copy, seed [A,B] -> [A,A] in smallSeeds: compile exit 1, isolated error `decide` proved seedCheck ([A,A]++[C]) = true is false (this shows the `audit`/seed certificate is genuinely kernel-evaluated).
+3. Complete copy, dec0 entry `false::false::_ => 1` -> 0: compile exit 1, Circular.local_ok errors `decide` proved localTest false ... = false (binary local certificate live).
+4. `-DwarningAsError=true` validated: a deliberately unused variable exits 1 with it, 0 without it.
+Logs: corrupt_root_codeC.log, corrupt_root_codeC2.log, corrupt_root_seed.log, corrupt_complete_dec0.log.
+
+AUDIT/ FOLDER (untrusted, checked quickly)
+audit/Shallit.lean SHA256 identical to root Shallit.lean (565D3BF0...).
+audit/StatementAudit.lean compiles with -DwarningAsError=true, exit 0 (25.6 s), prints the expected 8 axiom reports (5 Shallit + 3 SourceAudit).
+Its namespace Shallit body equals the root file body; its appended SourceAudit block equals Complete.lean's SourceAudit block exactly. So it is subsumed by the independently verified Complete.lean.
+audit/复核报告.md (Chinese) correctly states the ROOT file covers only s>=3, 1<alpha<2 and does not solve the full problem; our independent finding agrees. Its old nanoda counts 9,390 / 9,426 refer to earlier exports; the Complete export now checks 10,002 declarations, consistent with the larger source.

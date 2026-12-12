@@ -1,0 +1,21 @@
+name: finite checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  finite-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Run the independent finite checks (Python standard library only)
+        run: |
+          python formalization/check_finite.py
+          python formalization/check_binary.py
+          cp paper/shallit-38-zh.md formalization/完整证明.md
+          cd formalization
+          python table_check.py

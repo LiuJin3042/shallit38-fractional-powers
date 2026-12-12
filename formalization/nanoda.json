@@ -1,0 +1,38 @@
+{
+  "export_file_path": "complete.ndjson",
+  "num_threads": 4,
+  "stack_size_bytes": 67108864,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "SourceAudit.Original",
+    "SourceAudit.copies",
+    "Shallit.NE",
+    "Shallit.Matches",
+    "Shallit.HasPower",
+    "SourceAudit.bridge",
+    "Shallit.ferudun_window",
+    "Circular.Stops",
+    "Circular.binary",
+    "Circular.Nonintegral",
+    "Circular.Allowed",
+    "Circular.FiniteSolution",
+    "Circular.fixed_finite",
+    "Circular.fixed_no",
+    "Circular.fixed",
+    "Circular.universal","Circular.infinite_no","Circular.empty_yes"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "proofs": false,
+    "width": 100
+  },
+  "print_success_message": true
+}
+

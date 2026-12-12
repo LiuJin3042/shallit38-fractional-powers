@@ -1,0 +1,28 @@
+Lean (version 4.37.0-rc2, x86_64-w64-windows-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+Shallit.lean SHA256 565D3BF0A1B1E050ED509BE71E37FCFE920F2A0F03D20A48F1E720046C49444D
+'Shallit.ternary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shallit.no_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shallit.ferudun_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shallit.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shallit.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit code 0, elapsed 22.34 seconds
+Verified all five theorems.
+Block lengths, starting positions and distinct keys [13, 13, 13] (156, 69)
+Block lengths, starting positions and distinct keys [13, 13, 31] (228, 87)
+Lengths of F(L(a)) [241, 259, 241]
+Seed 02 maximal off-period match ratio 0
+Seed 012 maximal off-period match ratio 0
+Seed 0102 maximal off-period match ratio 1/2
+Seed 010212 maximal off-period match ratio 1/2
+Seed 01021012 maximal off-period match ratio 2/3
+Seed 010201210212 maximal off-period match ratio 3/4
+Seed 010201202101210212 maximal off-period match ratio 3/4
+N =  2   image = 4/3   source = 3/2
+N =  4   image = 3/2   source = 7/4
+N =  6   image = 7/4   source = 11/6
+N =  8   image = 11/6   source = 15/8
+N = 12   image = 15/8   source = 23/12
+N = 16   image = 23/12   source = 31/16
+N = 24   image = 31/16   source = 47/24
+N = 32   image = 47/24   source = 63/32
+All finite checks passed.

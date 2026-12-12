@@ -1,0 +1,44 @@
+('01', '10') starts 20 keys 10 short comparisons 20
+('01100100110110', '10010011011001') starts 140 keys 80 short comparisons 1960
+01 C3 OK
+10 C3 OK
+010 C3 OK
+001 C3 OK
+00101101 C3 OK
+Block lengths, starting positions and distinct keys [13, 13, 13] (156, 69)
+Block lengths, starting positions and distinct keys [13, 13, 31] (228, 87)
+Lengths of F(L(a)) [241, 259, 241]
+Seed 02 maximal off-period match ratio 0
+Seed 012 maximal off-period match ratio 0
+Seed 0102 maximal off-period match ratio 1/2
+Seed 010212 maximal off-period match ratio 1/2
+Seed 01021012 maximal off-period match ratio 2/3
+Seed 010201210212 maximal off-period match ratio 3/4
+Seed 010201202101210212 maximal off-period match ratio 3/4
+N =  2   image = 4/3   source = 3/2
+N =  4   image = 3/2   source = 7/4
+N =  6   image = 7/4   source = 11/6
+N =  8   image = 11/6   source = 15/8
+N = 12   image = 15/8   source = 23/12
+N = 16   image = 23/12   source = 31/16
+N = 24   image = 31/16   source = 47/24
+N = 32   image = 47/24   source = 63/32
+All finite checks passed.
+positions 156 distinct 69
+positions 228 distinct 87
+seed 02 off-period ratio 0
+seed 012 off-period ratio 0
+seed 0102 off-period ratio 1/2
+seed 010212 off-period ratio 1/2
+seed 01021012 off-period ratio 2/3
+seed 010201210212 off-period ratio 3/4
+seed 010201202101210212 off-period ratio 3/4
+N 2 interval 4/3 3/2
+N 4 interval 3/2 7/4
+N 6 interval 7/4 11/6
+N 8 interval 11/6 15/8
+N 12 interval 15/8 23/12
+N 16 interval 23/12 31/16
+N 24 interval 31/16 47/24
+N 32 interval 47/24 63/32
+Printed tables agree with direct block repetition on all factors.

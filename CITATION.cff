@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Pattern Characterisations of Fractional Powers: A Complete Answer to Shallit's Problem 38"
+version: 1.0
+date-released: 2026-12-12
+type: software
+abstract: >-
+  A complete solution to Shallit's Oberwolfach Problem 38: for every non-integer real
+  alpha > 1, and for each fixed finite alphabet size s, we determine exactly when a set
+  of word patterns characterises the words containing an alpha-power. The last open window
+  (2 - 2^-16 < alpha < 2) is closed by a new infinite construction covering
+  (2 - 1/27, 2). All results are formalised and kernel-checked in Lean 4 / Mathlib.
+authors:
+  - name: "The Shallit-38 authors"
+repository-code: "https://github.com/LiuJin3042/shallit38-fractional-powers"
+url: "https://github.com/LiuJin3042/shallit38-fractional-powers"
+license: "MIT"
+keywords:
+  - combinatorics on words
+  - fractional powers
+  - pattern avoidance
+  - non-erasing morphisms
+  - Shallit problem 38
+  - Lean 4
+  - formal verification

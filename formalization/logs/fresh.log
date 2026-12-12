@@ -1,0 +1,192 @@
+Lean (version 4.37.0-rc2, x86_64-w64-windows-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+Complete.lean SHA256 B5755845E9ED7282BF383E71D195525828E6F1E6C3791756D8FBBB52A149C21A
+'Shallit.ternary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shallit.no_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shallit.ferudun_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shallit.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shallit.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SourceAudit.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SourceAudit.exact_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SourceAudit.exact_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circular.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circular.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circular.fixed_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circular.fixed_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circular.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circular.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circular.infinite_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circular.empty_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified source and all 16 axiom reports.
+Exporting a new proof to <temporary directory>/complete.ndjson
+Export SHA256 9D692116D16767A92FBB4DA4FA28E967E8980BB1E982FD772878B2E8BF6106BA
+Lean default kernel accepts the solution
+def SourceAudit.Original.{u_1} :
+  forall {X : Type u_1}, Real → List X → Sort 0 :=
+  fun {X : Type u_1} (α : Real) (x : List X) =>
+  Exists
+    (fun (u : List X) =>
+    Exists
+      (fun (v : List X) =>
+      Exists
+        (fun (y : List X) =>
+        Exists
+          (fun (t : List X) =>
+          Exists
+            (fun (e : Nat) =>
+            And (LT.lt (OfNat.ofNat 0) e)
+              (And (LT.lt (OfNat.ofNat 0) (List.length y))
+                (And (List.IsPrefix t y)
+                  (And
+                    (Eq x
+                      (HAppend.hAppend
+                        (HAppend.hAppend u (HAppend.hAppend (SourceAudit.copies y e) t)) v))
+                    (And
+                      (LT.lt (List.length y)
+                        (List.length (HAppend.hAppend (SourceAudit.copies y e) t)))
+                      (LE.le α
+                        (HDiv.hDiv
+                          (Nat.cast (List.length (HAppend.hAppend (SourceAudit.copies y e) t)))
+                          (Nat.cast (List.length y)))))))))))))
+
+def SourceAudit.copies.{u_1} :
+  forall {X : Type u_1}, List X → Nat → List X :=
+  fun {X : Type u_1} (y : List X) (x._@.Complete.3464335854._hygCtx._hyg.11 : Nat) =>
+  Nat.brecOn x._@.Complete.3464335854._hygCtx._hyg.11 (SourceAudit.copies._f y)
+
+def Shallit.NE.{u_1 u_2} :
+  forall {D : Type u_1} {X : Type u_2}, (D → List X) → Sort 0 :=
+  fun {D : Type u_1} {X : Type u_2} (h : D → List X) => forall (d : D), Ne (h d) List.nil
+
+def Shallit.Matches.{u_1 u_2} :
+  forall {D : Type u_1} {X : Type u_2}, Set (List D) → List X → Sort 0 :=
+  fun {D : Type u_1} {X : Type u_2} (P : Set (List D)) (x : List X) =>
+  Exists
+    (fun (p : List D) =>
+    And (Membership.mem P p)
+      (Exists
+        (fun (h : D → List X) =>
+        And (Shallit.NE h)
+          (Exists
+            (fun (v : List X) =>
+            Exists
+              (fun (w : List X) =>
+              Eq x (HAppend.hAppend (HAppend.hAppend v (List.flatMap h p)) w)))))))
+
+def Shallit.HasPower.{u_1} :
+  forall {X : Type u_1}, Real → List X → Sort 0 :=
+  fun {X : Type u_1} (α : Real) (x : List X) =>
+  Exists
+    (fun (i : Nat) =>
+    Exists
+      (fun (p : Nat) =>
+      Exists
+        (fun (l : Nat) =>
+        And (LT.lt (OfNat.ofNat 0) p)
+          (And (LT.lt (OfNat.ofNat 0) l)
+            (And (LE.le (HAdd.hAdd (HAdd.hAdd i p) l) (List.length x))
+              (And (Eq (List.take l (List.drop i x)) (List.take l (List.drop (HAdd.hAdd i p) x)))
+                (LE.le (HMul.hMul α (Nat.cast p)) (HAdd.hAdd (Nat.cast p) (Nat.cast l)))))))))
+
+theorem SourceAudit.bridge.{u_1} :
+  forall {X : Type u_1} (α : Real) (x : List X),
+  Iff (Shallit.HasPower α x) (SourceAudit.Original α x) :=
+  _
+
+theorem Shallit.ferudun_window.{u_1 u_2} :
+  forall {X : Type u_1} {D : Type u_2} (e : Shallit.T → X),
+  Function.Injective e → (forall {α : Real},
+  LT.lt (HSub.hSub (OfNat.ofNat 2) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 65536))) α → LT.lt α
+      (OfNat.ofNat 2) →
+  (forall (P : Set (List D)),
+  Not (forall (x : List X), Iff (Shallit.HasPower α x) (Shallit.Matches P x)))) :=
+  _
+
+def Circular.Stops (a._@._internal._hyg.0 : Real) : Sort 0 :=
+  Exists
+    (fun (x : Circular.W) =>
+    Exists
+      (fun (f : Bool → Circular.W) =>
+      And (Shallit.NE f)
+        (And (Shallit.HasPower a._@._internal._hyg.0 x)
+          (Not (Shallit.HasPower a._@._internal._hyg.0 (List.flatMap f x))))))
+
+theorem Circular.binary (k : Nat) (hk : LE.le (OfNat.ofNat 2) k) (α : Real)
+  (ha : LT.lt (Nat.cast k) α) (b : LT.lt α (HAdd.hAdd (Nat.cast k) (OfNat.ofNat 1))) :
+  Circular.Stops α :=
+  _
+
+def Circular.Nonintegral (a._@._internal._hyg.0 : Real) : Sort 0 :=
+  forall (z : Int), Ne a._@._internal._hyg.0 (Int.cast z)
+
+def Circular.Allowed (s : Nat) (a._@._internal._hyg.0 : Real) : Sort 0 :=
+  Or (Eq s (OfNat.ofNat 1))
+    (Or (And (Eq s (OfNat.ofNat 2)) (LT.lt a._@._internal._hyg.0 (OfNat.ofNat 2)))
+      (And (LE.le (OfNat.ofNat 3) s)
+        (LE.le a._@._internal._hyg.0
+          (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast s))))))
+
+def Circular.FiniteSolution.{u_1} (X : Type u_1) (a._@._internal._hyg.0 : Real) : Sort 0 :=
+  Exists
+    (fun (ps : List Shallit.Word) =>
+    And (forall (p : Shallit.Word), Membership.mem ps p → Ne p List.nil)
+      (forall (x : List X),
+      Iff (SourceAudit.Original a._@._internal._hyg.0 x)
+        (Shallit.Matches (Set.ofPred (fun (p : List Shallit.T) => Membership.mem ps p)) x)))
+
+theorem Circular.fixed_finite.{u_1} (X : Type u_1) :
+  forall [inst._@.Complete.268194366._hygCtx._hyg.3 : Fintype X],
+  LT.lt (OfNat.ofNat 0) (Fintype.card X) → (forall (α : Real),
+  LT.lt (OfNat.ofNat 1) α → Circular.Nonintegral α → Iff (Circular.FiniteSolution X α)
+    (Circular.Allowed (Fintype.card X) α)) :=
+  _
+
+theorem Circular.fixed_no.{u_1 u_2} :
+  forall {X : Type u_1} {D : Type u_2} [inst._@.Complete.39487230._hygCtx._hyg.4 : Fintype X],
+  LT.lt (OfNat.ofNat 0) (Fintype.card X) → (forall (α : Real),
+  LT.lt (OfNat.ofNat 1) α → Circular.Nonintegral α → Not
+      (Circular.Allowed (Fintype.card X) α) →
+  (forall (P : Set (List D)),
+  Not (forall (x : List X), Iff (SourceAudit.Original α x) (Shallit.Matches P x)))) :=
+  _
+
+theorem Circular.fixed.{u_1} (X : Type u_1) :
+  forall [inst._@.Complete.2623006395._hygCtx._hyg.3 : Fintype X],
+  LT.lt (OfNat.ofNat 0) (Fintype.card X) → (forall (α : Real),
+  LT.lt (OfNat.ofNat 1) α → Circular.Nonintegral α → Iff
+    (Exists
+      (fun (P : Set Shallit.Word) =>
+      And (forall (p : Shallit.Word), Membership.mem P p → Ne p List.nil)
+        (forall (x : List X), Iff (SourceAudit.Original α x) (Shallit.Matches P x))))
+    (Circular.Allowed (Fintype.card X) α)) :=
+  _
+
+theorem Circular.universal.{u_1} :
+  forall {D : Type u_1} (α : Real),
+  LT.lt (OfNat.ofNat 1) α → Circular.Nonintegral α → (forall (P : Set (List D)),
+  Exists
+    (fun (s : Nat) =>
+    And (LE.le (OfNat.ofNat 3) s)
+      (Not (forall (x : List (Fin s)), Iff (SourceAudit.Original α x) (Shallit.Matches P x))))) :=
+  _
+
+theorem Circular.infinite_no.{u_1 u_2} :
+  forall {X : Type u_1} {D : Type u_2} [inst._@.Complete.3258819730._hygCtx._hyg.4 : Infinite X]
+    (α : Real),
+  LT.lt (OfNat.ofNat 1) α → Circular.Nonintegral α → (forall (P : Set (List D)),
+  Not (forall (x : List X), Iff (SourceAudit.Original α x) (Shallit.Matches P x))) :=
+  _
+
+theorem Circular.empty_yes.{u_1} (X : Type u_1) :
+  forall [inst._@.Complete.3726413731._hygCtx._hyg.3 : IsEmpty X] (α : Real),
+  Circular.FiniteSolution X α :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 10002 declarations with no errors
+Both proof checkers accepted the export.

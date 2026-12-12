@@ -1,0 +1,8 @@
+Negative control. Replace proof of Circular.fixed with its type.
+Previous expression 892619 substitute 892504
+
+thread 'thread_1' (54620) panicked at src\tc.rs:985:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+Negative control exit 101

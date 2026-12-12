@@ -1,0 +1,10 @@
+# Large/generated files and local artefacts
+*.ndjson
+*.zip
+*.olean
+*.ilean
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
+.venv/
