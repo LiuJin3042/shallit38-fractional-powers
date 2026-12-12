@@ -8,6 +8,8 @@
 > [../verification/VERIFICATION.md](../verification/VERIFICATION.md)。本版本未经同行评审；主要结论已在
 > Lean 4 / Mathlib 中从定义出发形式化，并由 Lean 内核与独立内核实现 Nanoda 检查。
 >
+> **入门版。** 不想直接读证明的话，可以先看不需要数学背景的[图解导览](../guide/zh.md)。
+>
 > **问题。** 给定非整数实数 $\alpha>1$，能否选出一组非空模式，使每个有限词 $x$ 含有 $\alpha$ 次幂，当且仅当
 > $x$ 有一个因子匹配其中某个模式？允许模式集无限大；匹配允许任意非擦除态射。问题出自
 > [Shallit，Oberwolfach Report 37/2010，第 2230–2231 页，问题 38](https://publications.mfo.de/bitstream/handle/mfo/3196/OWR_2010_37.pdf?isAllowed=y&sequence=1#page=37)；

@@ -9,6 +9,9 @@
 > and the formalisation is included in the repository (`verification/`). A Chinese version of the
 > proof is available at [shallit-38-zh.md](shallit-38-zh.md).
 
+> A friendly, illustrated introduction with no assumed background is in
+> [`../guide/README.md`](../guide/README.md) (Chinese: [`../guide/zh.md`](../guide/zh.md)).
+
 ## Abstract
 
 We settle Shallit's Problem 38 from the Oberwolfach Reports. For every non-integer real

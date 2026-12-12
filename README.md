@@ -12,6 +12,10 @@
 > the formalisation is included in [`verification/`](verification/). These results have not yet been
 > peer-reviewed.
 
+> **New here? Start with the illustrated, from-scratch guide** — no mathematics background needed:
+> **[中文导览](guide/zh.md)** · **[English guide](guide/en.md)**. It builds up from repeated
+> letters to the full answer and the new construction, with figures.
+
 ---
 
 ## The problem
@@ -79,6 +83,7 @@ re-proved here. We therefore do **not** claim the first solution of the whole pr
 | [`paper/shallit-38.md`](paper/shallit-38.md) | **Human-readable English paper** (primary reference): introduction, complete proofs, verification chapter, relation to prior work |
 | [`paper/shallit-38-zh.md`](paper/shallit-38-zh.md) | Chinese version of the proof |
 | [`paper/OWR-problem-38-excerpt.md`](paper/OWR-problem-38-excerpt.md) | Verbatim excerpt of Shallit's Problem 38 from the Oberwolfach report |
+| [`guide/`](guide/README.md) | **Illustrated, from-scratch introductions (Chinese and English)** for readers without a mathematics background |
 
 The English paper is a self-contained exposition aimed at mathematicians; it includes the full
 construction and all finite certificates, and does not require the Lean development to be read.
@@ -87,6 +92,7 @@ construction and all finite certificates, and does not require the Lean developm
 
 ```
 paper/            Human-readable paper (English + Chinese) and the verbatim problem excerpt
+guide/            Illustrated, from-scratch introductions (Chinese + English), with figures
 formalization/    Lean 4 development and reproducible checking scripts
   Complete.lean     Full formalisation: original definition, classification, counterexamples
   Shallit.lean      Earlier (partial) development: the s>=3, 1<alpha<2 classification
@@ -180,6 +186,8 @@ verifiers whose reports are included in this repository.
 一组模式 $P$（有限或无限），使得词 $x$ 含有 $\alpha$ 次幂当且仅当 $x$ 的某个因子匹配 $P$ 中的某个模式？
 匹配允许任意非擦除态射；原题未明确字母表是固定的还是须跨字母表统一。
 
+**入门导览**：不需要数学背景、由浅入深——[中文](guide/zh.md) · [English](guide/en.md)。
+
 **完整答案**：
 
 - 若要求同一组模式对所有有限字母表都成立：**不存在**（对每个非整数 $\alpha>1$）。
@@ -190,7 +198,7 @@ verifiers whose reports are included in this repository.
 - 凡可行之处至多 2 个非空模式；凡不可行之处，即使允许无限多个模式也无济于事。
 
 **本工作的新贡献**：Ferudun 2026 未评审预印本已把固定字母表分类做到只剩窗口
-$2-2^{-16}<\alpha<2$ 未解决；本文用 Lééch（Leech）13 等长替换 $L$ 与第三像长 31 的非等长替换 $F$
+$2-2^{-16}<\alpha<2$ 未解决；本文用 Leech13 等长替换 $L$ 与第三像长 31 的非等长替换 $F$
 构造的无限族（配合缺口提升引理 $G_{11}(U)\Rightarrow G_{11}(L(U))$、$G_{11}(U)\Rightarrow G_{27}(F(U))$）
 覆盖了整个 $(2-1/27,2)$，从而**补上最后一个窗口、完成分类**；并把全部结论在 Lean 4 / Mathlib 中
 从定义出发形式化验证，另经 5 名独立复核人重算（约 103.7 万条精确算术断言，0 失败）。
